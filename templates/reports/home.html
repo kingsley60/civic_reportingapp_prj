@@ -1,0 +1,783 @@
+{% extends "base.html" %}
+
+{% block title %}
+Civify NG
+{% endblock %}
+
+{% block content %}
+
+
+<!-- =========================================================
+     ROW 1 — GREEN
+     SECTION 1 + SECTION 2
+========================================================= -->
+
+<section class="civify-home-row civify-green-row">
+
+    <!-- =====================================================
+         SECTION 1 — HERO
+    ====================================================== -->
+
+    <div class="civify-home-section civify-hero-section">
+
+        <div class="civify-section-inner">
+
+            <span class="civify-section-label">
+                CIVIFY NG
+            </span>
+
+            <h1 class="civify-home-title">
+
+                
+                Report Issues.
+                <span>Improve Your Community.</span>
+
+            </h1>
+
+            <p class="civify-home-text">
+
+                Help identify issues in your community, track their
+                progress, and stay informed from report to resolution.
+
+            </p>
+
+
+            <div class="d-flex flex-wrap gap-2">
+
+                {% if user.is_authenticated %}
+
+                    <a
+                        href="{% url 'reports:create_report' %}"
+                        class="btn civify-green-button"
+                    >
+                        Report an Issue
+                    </a>
+
+                    <a
+                        href="{% url 'reports:all_reports' %}"
+                        class="btn civify-outline-button"
+                    >
+                        Explore Reports
+                    </a>
+
+                {% else %}
+
+                    <a
+                        href="{% url 'accounts:login' %}"
+                        class="btn civify-green-button"
+                    >
+                        Get Started
+                    </a>
+
+                    <a
+                        href="{% url 'accounts:register' %}"
+                        class="btn civify-outline-button"
+                    >
+                        Create Account
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         SECTION 2 — HOW IT WORKS
+    ====================================================== -->
+
+    <div class="civify-home-section">
+
+        <div class="civify-section-inner">
+
+            <span class="civify-section-label">
+                SIMPLE PROCESS
+            </span>
+
+            <h2 class="civify-section-title">
+                How Civify NG Works
+            </h2>
+
+            <p class="civify-home-text">
+                Making a civic report is simple. Report the issue,
+                follow its progress and receive updates.
+            </p>
+
+
+            <div class="civify-process-list">
+
+                <div class="civify-process-item">
+
+                    <div class="civify-process-number">
+                        01
+                    </div>
+
+                    <div>
+                        <h5>Report</h5>
+
+                        <p>
+                            Submit an issue with a description,
+                            category, photo and location.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="civify-process-item">
+
+                    <div class="civify-process-number">
+                        02
+                    </div>
+
+                    <div>
+                        <h5>Track</h5>
+
+                        <p>
+                            Follow your report as officials
+                            review and work on the issue.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="civify-process-item">
+
+                    <div class="civify-process-number">
+                        03
+                    </div>
+
+                    <div>
+                        <h5>Resolve</h5>
+
+                        <p>
+                            Receive updates and know when
+                            the issue has been resolved.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     ROW 2 — WHITE
+     SECTION 3 + SECTION 4
+========================================================= -->
+
+<section class="civify-home-row civify-white-row">
+
+    <!-- =====================================================
+         SECTION 3 — REPORT AN ISSUE
+    ====================================================== -->
+
+    <div class="civify-home-section">
+
+        <div class="civify-section-inner">
+
+            <span class="civify-section-label">
+                TAKE ACTION
+            </span>
+
+            <h2 class="civify-section-title">
+                Report a Civic Issue
+            </h2>
+
+            <p class="civify-home-text">
+
+                See a problem affecting your community?
+                Report it so it can be documented, tracked
+                and brought to the attention of the appropriate
+                authorities.
+
+            </p>
+
+
+            <div class="civify-report-points">
+
+                <div>
+                    <span>📍</span>
+                    <strong>Location</strong>
+                    <p>Identify where the issue occurred.</p>
+                </div>
+
+                <div>
+                    <span>📷</span>
+                    <strong>Photo Evidence</strong>
+                    <p>Add images to clearly explain the problem.</p>
+                </div>
+
+                <div>
+                    <span>📝</span>
+                    <strong>Description</strong>
+                    <p>Explain what is happening in your community.</p>
+                </div>
+
+            </div>
+
+
+            {% if user.is_authenticated %}
+
+                <a
+                    href="{% url 'reports:create_report' %}"
+                    class="btn civify-primary-button"
+                >
+                    Submit a Report
+                </a>
+
+            {% else %}
+
+                <a
+                    href="{% url 'accounts:register' %}"
+                    class="btn civify-primary-button"
+                >
+                    Create an Account
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         SECTION 4 — WHY REPORT?
+    ====================================================== -->
+
+    <div class="civify-home-section">
+
+        <div class="civify-section-inner">
+
+            <span class="civify-section-label">
+                COMMUNITY PARTICIPATION
+            </span>
+
+            <h2 class="civify-section-title">
+                Why Report Civic Issues?
+            </h2>
+
+            <p class="civify-home-text">
+
+                Reporting helps create a record of issues affecting
+                communities and gives citizens a way to participate
+                in improving their environment.
+
+            </p>
+
+
+            <div class="civify-benefit-list">
+
+                <div class="civify-benefit">
+
+                    <span class="civify-benefit-icon">
+                        ✓
+                    </span>
+
+                    <div>
+                        <strong>Make Issues Visible</strong>
+
+                        <p>
+                            Bring attention to problems affecting
+                            your community.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="civify-benefit">
+
+                    <span class="civify-benefit-icon">
+                        ✓
+                    </span>
+
+                    <div>
+                        <strong>Track Progress</strong>
+
+                        <p>
+                            Follow reports from submission through
+                            the resolution process.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="civify-benefit">
+
+                    <span class="civify-benefit-icon">
+                        ✓
+                    </span>
+
+                    <div>
+                        <strong>Support Your Community</strong>
+
+                        <p>
+                            Help identify issues that matter to
+                            people around you.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     ROW 3 — GREEN
+     SECTION 5 + SECTION 6
+========================================================= -->
+
+<section class="civify-home-row civify-green-row">
+
+    <!-- =====================================================
+         SECTION 5 — LATEST REPORTS
+    ====================================================== -->
+
+    <div class="civify-home-section civify-reports-section">
+
+        <div class="civify-section-inner">
+
+            <span class="civify-section-label">
+                COMMUNITY REPORTS
+            </span>
+
+            <h2 class="civify-section-title">
+                Latest Civic Reports
+            </h2>
+
+            <p class="civify-home-text">
+                See some of the latest issues reported by members
+                of the community.
+            </p>
+
+
+            {% if latest_reports %}
+
+                <div
+                    id="latestReportsCarousel"
+                    class="carousel slide civify-report-carousel"
+                    data-bs-ride="carousel"
+                    data-bs-interval="5000"
+                >
+
+                    <!-- INDICATORS -->
+
+                    <div class="carousel-indicators">
+
+                        {% for report in latest_reports %}
+
+                            <button
+                                type="button"
+                                data-bs-target="#latestReportsCarousel"
+                                data-bs-slide-to="{{ forloop.counter0 }}"
+                                {% if forloop.first %}
+                                    class="active"
+                                    aria-current="true"
+                                {% endif %}
+                                aria-label="Report {{ forloop.counter }}"
+                            ></button>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- CAROUSEL -->
+
+                    <div class="carousel-inner">
+
+                        {% for report in latest_reports %}
+
+                            <div
+                                class="carousel-item {% if forloop.first %}active{% endif %}"
+                            >
+
+                                <div class="civify-report-card">
+
+                                    {% if report.image %}
+
+                                        <img
+                                            src="{{ report.image.url }}"
+                                            class="civify-report-image"
+                                            alt="{{ report.title }}"
+                                        >
+
+                                    {% else %}
+
+                                        <div class="civify-report-placeholder">
+                                            📋
+                                        </div>
+
+                                    {% endif %}
+
+
+                                    <div class="civify-report-content">
+
+                                        <div class="d-flex flex-wrap gap-2 mb-2">
+
+                                            <span class="badge bg-secondary">
+                                                {{ report.get_category_display }}
+                                            </span>
+
+
+                                            {% if report.status == "pending" %}
+
+                                                <span class="badge bg-warning text-dark">
+                                                    Pending
+                                                </span>
+
+                                            {% elif report.status == "review" %}
+
+                                                <span class="badge bg-info text-dark">
+                                                    Under Review
+                                                </span>
+
+                                            {% elif report.status == "progress" %}
+
+                                                <span class="badge bg-primary">
+                                                    In Progress
+                                                </span>
+
+                                            {% elif report.status == "resolved" %}
+
+                                                <span class="badge bg-success">
+                                                    Resolved
+                                                </span>
+
+                                            {% endif %}
+
+                                        </div>
+
+
+                                        <h4>
+                                            {{ report.title }}
+                                        </h4>
+
+
+                                        <p>
+                                            {{ report.description|truncatewords:18 }}
+                                        </p>
+
+
+                                        <small>
+
+                                            📍
+
+                                            {% if report.location_name %}
+                                                {{ report.location_name }}
+                                            {% endif %}
+
+                                            {% if report.state %}
+
+                                                {% if report.location_name %}, {% endif %}
+
+                                                {{ report.state.name }}
+
+                                            {% endif %}
+
+                                            {% if report.lga %}
+
+                                                {% if report.location_name or report.state %}, {% endif %}
+
+                                                {{ report.lga.name }}
+
+                                            {% endif %}
+
+                                        </small>
+
+
+                                        <div class="mt-3">
+
+                                            <a
+                                                href="{% url 'reports:report_detail' report.pk %}"
+                                                class="btn btn-sm civify-primary-button"
+                                            >
+                                                View Report
+                                            </a>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+
+                    <!-- CONTROLS -->
+
+                    <button
+                        class="carousel-control-prev"
+                        type="button"
+                        data-bs-target="#latestReportsCarousel"
+                        data-bs-slide="prev"
+                    >
+
+                        <span class="carousel-control-prev-icon"></span>
+
+                        <span class="visually-hidden">
+                            Previous
+                        </span>
+
+                    </button>
+
+
+                    <button
+                        class="carousel-control-next"
+                        type="button"
+                        data-bs-target="#latestReportsCarousel"
+                        data-bs-slide="next"
+                    >
+
+                        <span class="carousel-control-next-icon"></span>
+
+                        <span class="visually-hidden">
+                            Next
+                        </span>
+
+                    </button>
+
+                </div>
+
+            {% else %}
+
+                <div class="civify-empty-reports">
+
+                    <div class="fs-1">
+                        📋
+                    </div>
+
+                    <h4>
+                        No reports yet
+                    </h4>
+
+                    <p>
+                        Be the first person to report a civic issue.
+                    </p>
+
+                    {% if user.is_authenticated %}
+
+                        <a
+                            href="{% url 'reports:create_report' %}"
+                            class="btn civify-primary-button"
+                        >
+                            Report an Issue
+                        </a>
+
+                    {% else %}
+
+                        <a
+                            href="{% url 'accounts:register' %}"
+                            class="btn civify-primary-button"
+                        >
+                            Create Account
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         SECTION 6 — FEATURES
+    ====================================================== -->
+
+    <div class="civify-home-section">
+
+        <div class="civify-section-inner">
+
+            <span class="civify-section-label">
+                CIVIFY NG FEATURES
+            </span>
+
+            <h2 class="civify-section-title">
+                Tools for Better Civic Participation
+            </h2>
+
+            <p class="civify-home-text">
+                Civify NG provides practical tools for reporting,
+                tracking and discussing community issues.
+            </p>
+
+
+            <div class="civify-feature-grid">
+
+                <div class="civify-mini-feature">
+                    <span>📍</span>
+                    <strong>Location</strong>
+                </div>
+
+                <div class="civify-mini-feature">
+                    <span>📷</span>
+                    <strong>Photo Evidence</strong>
+                </div>
+
+                <div class="civify-mini-feature">
+                    <span>📊</span>
+                    <strong>Status Tracking</strong>
+                </div>
+
+                <div class="civify-mini-feature">
+                    <span>💬</span>
+                    <strong>Comments</strong>
+                </div>
+
+                <div class="civify-mini-feature">
+                    <span>👍</span>
+                    <strong>Upvotes</strong>
+                </div>
+
+                <div class="civify-mini-feature">
+                    <span>🔔</span>
+                    <strong>Notifications</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================================================
+     ROW 4 — WHITE
+     SECTION 7 + SECTION 8
+========================================================= -->
+
+<section class="civify-home-row civify-white-row">
+
+    <!-- =====================================================
+         SECTION 7 — GET INVOLVED
+    ====================================================== -->
+
+    <div class="civify-home-section">
+
+        <div class="civify-section-inner civify-centered-section">
+
+            <span class="civify-section-label">
+                GET INVOLVED
+            </span>
+
+            <h2 class="civify-section-title">
+                See Something That Needs Attention?
+            </h2>
+
+            <p class="civify-home-text">
+
+                Your report could help make your community
+                safer, cleaner and better.
+
+            </p>
+
+
+            {% if user.is_authenticated %}
+
+                <a
+                    href="{% url 'reports:create_report' %}"
+                    class="btn civify-primary-button"
+                >
+                    Report an Issue
+                </a>
+
+            {% else %}
+
+                <a
+                    href="{% url 'accounts:register' %}"
+                    class="btn civify-primary-button"
+                >
+                    Join the Community
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         SECTION 8 — ABOUT
+    ====================================================== -->
+
+    <div class="civify-home-section">
+
+        <div class="civify-section-inner">
+
+            <span class="civify-section-label">
+                ABOUT CIVIFY NG
+            </span>
+
+            <h2 class="civify-section-title">
+                Your Community. Your Voice.
+            </h2>
+
+            <p class="civify-home-text">
+
+                Civify NG is designed to give citizens a simple
+                way to document civic issues, follow their progress
+                and participate in improving their communities.
+
+            </p>
+
+
+            <div class="civify-about-points">
+
+                <div>
+                    <strong>Connect.</strong>
+                    <span>Bring communities together.</span>
+                </div>
+
+                <div>
+                    <strong>Report.</strong>
+                    <span>Document issues that matter.</span>
+                </div>
+
+                <div>
+                    <strong>Improve.</strong>
+                    <span>Work toward better communities.</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

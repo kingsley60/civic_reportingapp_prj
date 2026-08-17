@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}
+Notifications
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- PAGE HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2 class="mb-1">
+                Notifications
+            </h2>
+
+            <p class="text-muted mb-0">
+                Updates about your reports and activities.
+            </p>
+        </div>
+
+        {% if notifications %}
+
+            <form
+                method="post"
+                action="{% url 'reports:mark_all_notifications_read' %}"
+            >
+                {% csrf_token %}
+
+                <button
+                    type="submit"
+                    class="btn btn-outline-primary"
+                >
+                    Mark all as read
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- NOTIFICATIONS -->
+
+    {% if notifications %}
+
+        <div class="list-group">
+
+            {% for notification in notifications %}
+
+                <div
+                    class="list-group-item
+                    {% if not notification.is_read %}
+                        bg-light
+                    {% endif %}"
+                >
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <div class="me-3 flex-grow-1">
+
+                            <!-- NOTIFICATION MESSAGE -->
+
+                            <h6 class="mb-1">
+
+                                {% if not notification.is_read %}
+
+                                    <span class="badge bg-primary me-2">
+                                        New
+                                    </span>
+
+                                {% endif %}
+
+                                {{ notification.message }}
+
+                            </h6>
+
+
+                            <!-- RELATED REPORT -->
+
+                            {% if notification.report %}
+
+                                <p class="mb-1 text-muted">
+
+                                    Report:
+
+                                    <a
+                                        href="{% url 'reports:report_detail' notification.report.pk %}"
+                                        class="text-decoration-none"
+                                    >
+                                        {{ notification.report.title }}
+                                    </a>
+
+                                </p>
+
+                            {% endif %}
+
+
+                            <!-- DATE -->
+
+                            <small class="text-muted">
+
+                                {{ notification.created_at|date:"M d, Y" }}
+
+                                at
+
+                                {{ notification.created_at|time:"g:i A" }}
+
+                            </small>
+
+                        </div>
+
+
+                        <!-- RIGHT SIDE -->
+
+                        <div class="text-end">
+
+                            <span class="badge bg-secondary mb-2">
+
+                                {{ notification.get_notification_type_display }}
+
+                            </span>
+
+
+                            {% if not notification.is_read %}
+
+                                <form
+                                    method="post"
+                                    action="{% url 'reports:mark_notification_read' notification.pk %}"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-sm btn-outline-success"
+                                    >
+                                        Mark as read
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <span class="badge bg-success">
+                                    Read
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <!-- EMPTY STATE -->
+
+        <div class="text-center py-5">
+
+            <div class="mb-3">
+                <span style="font-size: 3rem;">
+                    🔔
+                </span>
+            </div>
+
+            <h4>
+                No notifications
+            </h4>
+
+            <p class="text-muted">
+                You don't have any notifications yet.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

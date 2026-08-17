@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="civic-auth-wrapper">
+
+    <div class="civic-auth-card">
+
+        <div class="civic-auth-icon">
+
+            <img
+                src="{% static 'images/civify-ng-logo.png' %}"
+                alt="Civify NG"
+                class="civic-auth-logo-img"
+            >
+
+        </div>
+
+        <h2 class="civic-auth-title">
+            Welcome Back
+        </h2>
+
+        <p class="civic-auth-subtitle">
+            Log in to report issues and track your community's progress.
+        </p>
+
+        {% if form.non_field_errors %}
+
+            <div class="civic-auth-alert">
+
+                {% for error in form.non_field_errors %}
+
+                    <p>{{ error }}</p>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+        <form method="post" class="civic-auth-form">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+                <div class="civic-form-group">
+
+                    <label for="{{ field.id_for_label }}" class="civic-form-label">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+
+                        <small class="civic-form-help">
+                            {{ field.help_text }}
+                        </small>
+
+                    {% endif %}
+
+                    {% if field.errors %}
+
+                        <div class="civic-field-error">
+
+                            {% for error in field.errors %}
+
+                                <p>{{ error }}</p>
+
+                            {% endfor %}
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+            <button type="submit" class="civify-primary-button civic-auth-submit">
+                Login
+            </button>
+
+        </form>
+
+        <p class="civic-auth-footer">
+            Don't have an account?
+            <a href="{% url 'accounts:register' %}">Register</a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

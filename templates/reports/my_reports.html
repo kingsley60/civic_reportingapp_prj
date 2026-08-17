@@ -1,0 +1,741 @@
+{% extends "base.html" %}
+
+{% block title %}
+My Reports
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- PAGE HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h2>
+                My Reports
+            </h2>
+
+            <p class="text-muted mb-0">
+                View and track the civic issues you have reported.
+            </p>
+        </div>
+
+        <a
+            href="{% url 'reports:create_report' %}"
+            class="btn btn-success"
+        >
+            + Report an Issue
+        </a>
+
+    </div>
+
+
+    <!-- REPORT COUNT -->
+
+    {% if page_obj.paginator.count %}
+        <div class="mb-4">
+
+            <span class="text-muted">
+                Showing
+            </span>
+
+            <strong>
+                {{ page_obj.paginator.count }}
+            </strong>
+
+            <span class="text-muted">
+                matching report{{ page_obj.paginator.count|pluralize }}
+            </span>
+
+        </div>
+    {% endif %}
+
+
+    <!-- FILTERS -->
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <h5 class="mb-3">
+                Search & Filter Reports
+            </h5>
+            {% if has_filters %}
+                <div class="alert alert-info py-3 mb-3">
+
+                    <div class="d-flex align-items-start">
+
+                        <div class="me-2">
+                            🔎
+                        </div>
+
+                        <div>
+                            <strong>Filters are active.</strong>
+
+                            <div class="mt-2 small">
+
+                                {% if search %}
+                                    <span class="badge bg-secondary me-1">
+                                        Search: {{ search }}
+                                    </span>
+                                {% endif %}
+
+                                {% if selected_category %}
+                                    <span class="badge bg-secondary me-1">
+                                        Category:
+                                        {% for value, label in category_choices %}
+                                            {% if selected_category == value %}
+                                                {{ label }}
+                                            {% endif %}
+                                        {% endfor %}
+                                    </span>
+                                {% endif %}
+
+                                {% if selected_status %}
+                                    <span class="badge bg-secondary me-1">
+                                        Status:
+                                        {% for value, label in status_choices %}
+                                            {% if selected_status == value %}
+                                                {{ label }}
+                                            {% endif %}
+                                        {% endfor %}
+                                    </span>
+                                {% endif %}
+
+                                {% if selected_priority %}
+                                    <span class="badge bg-secondary me-1">
+                                        Priority:
+                                        {% for value, label in priority_choices %}
+                                            {% if selected_priority == value %}
+                                                {{ label }}
+                                            {% endif %}
+                                        {% endfor %}
+                                    </span>
+                                {% endif %}
+
+                                {% if from_date %}
+                                    <span class="badge bg-secondary me-1">
+                                        From: {{ from_date }}
+                                    </span>
+                                {% endif %}
+
+                                {% if to_date %}
+                                    <span class="badge bg-secondary me-1">
+                                        To: {{ to_date }}
+                                    </span>
+                                {% endif %}
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            {% endif %}
+
+            <form method="GET">
+
+                <div class="row g-3">
+
+                    <!-- SEARCH -->
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Search
+                        </label>
+
+                        <input
+                            type="text"
+                            name="search"
+                            class="form-control"
+                            placeholder="Search by report title..."
+                            value="{{ search }}"
+                        >
+
+                    </div>
+
+
+                    <!-- CATEGORY -->
+
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+                            Category
+                        </label>
+
+                        <select
+                            name="category"
+                            class="form-select"
+                        >
+
+                            <option value="">
+                                All Categories
+                            </option>
+
+                            {% for value, label in category_choices %}
+
+                                <option
+                                    value="{{ value }}"
+                                    {% if selected_category == value %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ label }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- STATUS -->
+
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+                            Status
+                        </label>
+
+                        <select
+                            name="status"
+                            class="form-select"
+                        >
+
+                            <option value="">
+                                All Statuses
+                            </option>
+
+                            {% for value, label in status_choices %}
+
+                                <option
+                                    value="{{ value }}"
+                                    {% if selected_status == value %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ label }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- PRIORITY -->
+
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+                            Priority
+                        </label>
+
+                        <select
+                            name="priority"
+                            class="form-select"
+                        >
+
+                            <option value="">
+                                All Priorities
+                            </option>
+
+                            {% for value, label in priority_choices %}
+
+                                <option
+                                    value="{{ value }}"
+                                    {% if selected_priority == value %}
+                                        selected
+                                    {% endif %}
+                                >
+                                    {{ label }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- FROM DATE -->
+
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+                            From Date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="from_date"
+                            class="form-control"
+                            value="{{ from_date }}"
+                        >
+
+                    </div>
+
+
+                    <!-- TO DATE -->
+
+                    <div class="col-md-3">
+
+                        <label class="form-label">
+                            To Date
+                        </label>
+
+                        <input
+                            type="date"
+                            name="to_date"
+                            class="form-control"
+                            value="{{ to_date }}"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="mt-4 d-flex gap-2 flex-wrap">
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        Apply Filters
+                    </button>
+
+                    {% if has_filters %}
+
+                        <a
+                            href="{% url 'reports:my_reports' %}"
+                            class="btn btn-outline-danger"
+                        >
+                            Clear Filters
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- REPORTS -->
+
+    {% if reports %}
+
+        {% for report in reports %}
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-body">
+
+                    <!-- TITLE + STATUS -->
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <div class="me-3">
+
+                            <h4 class="mb-2">
+                                {{ report.title }}
+                            </h4>
+
+                            <p class="text-muted mb-2">
+                                {{ report.description|truncatewords:25 }}
+                            </p>
+
+                        </div>
+
+
+                        <!-- STATUS -->
+
+                        <div>
+
+                            {% if report.status == "pending" %}
+
+                                <span class="badge bg-secondary">
+                                    Pending
+                                </span>
+
+                            {% elif report.status == "review" %}
+
+                                <span class="badge bg-info text-dark">
+                                    Under Review
+                                </span>
+
+                            {% elif report.status == "progress" %}
+
+                                <span class="badge bg-warning text-dark">
+                                    In Progress
+                                </span>
+
+                            {% elif report.status == "resolved" %}
+
+                                <span class="badge bg-success">
+                                    Resolved
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <!-- REPORT INFORMATION -->
+
+                    <div class="row">
+
+                        <!-- CATEGORY -->
+
+                        <div class="col-md-4 mb-3">
+
+                            <strong>
+                                Category
+                            </strong>
+
+                            <p class="mb-0 mt-1">
+                                {{ report.get_category_display }}
+                            </p>
+
+                        </div>
+
+
+                        <!-- PRIORITY -->
+
+                        <div class="col-md-4 mb-3">
+
+                            <strong>
+                                Priority
+                            </strong>
+
+                            <p class="mb-0 mt-1">
+
+                                {% if report.priority == "low" %}
+
+                                    <span class="badge bg-success">
+                                        {{ report.get_priority_display }}
+                                    </span>
+
+                                {% elif report.priority == "medium" %}
+
+                                    <span class="badge bg-info text-dark">
+                                        {{ report.get_priority_display }}
+                                    </span>
+
+                                {% elif report.priority == "high" %}
+
+                                    <span class="badge bg-warning text-dark">
+                                        {{ report.get_priority_display }}
+                                    </span>
+
+                                {% elif report.priority == "critical" %}
+
+                                    <span class="badge bg-danger">
+                                        {{ report.get_priority_display }}
+                                    </span>
+
+                                {% endif %}
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- DATE -->
+
+                        <div class="col-md-4 mb-3">
+
+                            <strong>
+                                Submitted
+                            </strong>
+
+                            <p class="mb-0 mt-1">
+                                {{ report.created_at|date:"M d, Y" }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <hr>
+
+
+                    <!-- ENGAGEMENT -->
+
+                    <div class="d-flex flex-wrap gap-3 mb-3">
+
+                        <span class="text-muted">
+                            👍
+                            {{ report.upvotes.count }}
+                            upvote{{ report.upvotes.count|pluralize }}
+                        </span>
+
+                        <span class="text-muted">
+                            💬
+                            {{ report.comments.count }}
+                            comment{{ report.comments.count|pluralize }}
+                        </span>
+
+                        {% if report.location_name %}
+
+                            <span class="text-muted">
+                                📍
+                                {{ report.location_name }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- ACTION -->
+
+                    <a
+                        href="{% url 'reports:report_detail' report.pk %}"
+                        class="btn btn-outline-primary"
+                    >
+                        View Report
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <!-- EMPTY STATE -->
+
+            <div class="card shadow-sm">
+
+                <div class="card-body text-center py-5">
+
+                    {% if has_filters %}
+
+                        <div class="text-center">
+
+                            <div class="display-4 mb-3">
+                                🔎
+                            </div>
+
+                            <h4 class="mb-2">
+                                No Matching Reports
+                            </h4>
+
+                            <p class="text-muted mb-4">
+                                We couldn't find any reports matching your current
+                                search or filter selections.
+                            </p>
+
+                            <div class="d-flex justify-content-center gap-2 flex-wrap">
+
+                                <a
+                                    href="{% url 'reports:my_reports' %}"
+                                    class="btn btn-outline-danger"
+                                >
+                                    Clear Filters
+                                </a>
+
+                                <a
+                                    href="{% url 'reports:create_report' %}"
+                                    class="btn btn-success"
+                                >
+                                    Create a Report
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    {% else %}
+                
+
+                        <div class="text-center">
+
+                            <div class="display-4 mb-3">
+                                📋
+                            </div>
+
+                            <h4 class="mb-2">
+                                You Haven't Submitted Any Reports Yet
+                            </h4>
+
+                            <p class="text-muted mb-4">
+                                When you report a civic issue, it will appear here
+                                so you can track its progress.
+                            </p>
+
+                            <a
+                                href="{% url 'reports:create_report' %}"
+                                class="btn btn-success"
+                            >
+                                + Report an Issue
+                            </a>
+
+
+                        </div>
+
+                    {% endif %}
+                </div>
+
+
+            </div>
+
+        {% endif %}
+
+        <!-- PAGINATION -->
+
+    {% if page_obj.paginator.num_pages > 1 %}
+
+        <nav aria-label="My Reports pagination">
+
+            <ul class="pagination justify-content-center">
+
+                <!-- PREVIOUS -->
+
+                {% if page_obj.has_previous %}
+
+                    <li class="page-item">
+
+                        <a
+                            class="page-link"
+                            href="?page={{ page_obj.previous_page_number }}{% if search %}&search={{ search|urlencode }}{% endif %}{% if selected_category %}&category={{ selected_category|urlencode }}{% endif %}{% if selected_status %}&status={{ selected_status|urlencode }}{% endif %}{% if selected_priority %}&priority={{ selected_priority|urlencode }}{% endif %}{% if from_date %}&from_date={{ from_date|urlencode }}{% endif %}{% if to_date %}&to_date={{ to_date|urlencode }}{% endif %}"
+                        >
+                            Previous
+                        </a>
+
+                    </li>
+
+                {% else %}
+
+                    <li class="page-item disabled">
+
+                        <span class="page-link">
+                            Previous
+                        </span>
+
+                    </li>
+
+                {% endif %}
+
+
+                <!-- PAGE NUMBERS -->
+
+                {% for num in page_obj.paginator.page_range %}
+
+                    {% if page_obj.number == num %}
+
+                        <li class="page-item active">
+
+                            <span class="page-link">
+                                {{ num }}
+                            </span>
+
+                        </li>
+
+                    {% else %}
+
+                        <li class="page-item">
+
+                            <a
+                                class="page-link"
+                                href="?page={{ num }}{% if search %}&search={{ search|urlencode }}{% endif %}{% if selected_category %}&category={{ selected_category|urlencode }}{% endif %}{% if selected_status %}&status={{ selected_status|urlencode }}{% endif %}{% if selected_priority %}&priority={{ selected_priority|urlencode }}{% endif %}{% if from_date %}&from_date={{ from_date|urlencode }}{% endif %}{% if to_date %}&to_date={{ to_date|urlencode }}{% endif %}"
+                            >
+                                {{ num }}
+                            </a>
+
+                        </li>
+
+                    {% endif %}
+
+                {% endfor %}
+
+
+                <!-- NEXT -->
+
+                {% if page_obj.has_next %}
+
+                    <li class="page-item">
+
+                        <a
+                            class="page-link"
+                            href="?page={{ page_obj.next_page_number }}{% if search %}&search={{ search|urlencode }}{% endif %}{% if selected_category %}&category={{ selected_category|urlencode }}{% endif %}{% if selected_status %}&status={{ selected_status|urlencode }}{% endif %}{% if selected_priority %}&priority={{ selected_priority|urlencode }}{% endif %}{% if from_date %}&from_date={{ from_date|urlencode }}{% endif %}{% if to_date %}&to_date={{ to_date|urlencode }}{% endif %}"
+                        >
+                            Next
+                        </a>
+
+                    </li>
+
+                {% else %}
+
+                    <li class="page-item disabled">
+
+                        <span class="page-link">
+                            Next
+                        </span>
+
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </nav>
+
+    {% endif %}
+
+
+    <!-- PAGE INFORMATION -->
+
+    {% if page_obj.paginator.count > 0 %}
+
+        <p class="text-center text-muted">
+
+            Showing
+            {{ page_obj.start_index }}
+            -
+            {{ page_obj.end_index }}
+
+            of
+            {{ page_obj.paginator.count }}
+            report{{ page_obj.paginator.count|pluralize }}
+
+        </p>
+
+    {% endif %}
+
+
+    <!-- BACK TO DASHBOARD -->
+
+    <div class="mt-4">
+
+        <a
+            href="{% url 'reports:dashboard' %}"
+            class="btn btn-outline-secondary"
+        >
+            ← Back to Dashboard
+        </a>
+
+    </div>
+{% endblock %}

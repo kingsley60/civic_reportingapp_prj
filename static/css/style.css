@@ -1,0 +1,1427 @@
+/* =========================================================
+   CIVIFY NG — NEW HOMEPAGE LAYOUT
+   GREEN / WHITE ALTERNATING ROWS
+========================================================= */
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.civic-navbar {
+
+    padding: 10px 0;
+
+    background: #FFFFFF;
+
+    border-bottom: 1px solid #D5E4D9;
+
+    box-shadow: 0 2px 12px rgba(31, 81, 51, 0.06);
+
+}
+
+
+.civic-brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 0;
+
+}
+
+
+.civify-logo {
+
+    height: 50px;
+
+    width: auto;
+
+    display: block;
+
+}
+
+
+.civify-brand-text {
+
+    color: #1F5133;
+
+    font-size: 1.45rem;
+
+    font-weight: 800;
+
+    letter-spacing: -0.5px;
+
+}
+
+
+/* =========================================================
+   MOBILE TOGGLER
+========================================================= */
+
+.civic-toggler {
+
+    border: 1px solid #CFE0D4;
+
+    padding: 5px 9px;
+
+    border-radius: 6px;
+
+}
+
+
+.civic-toggler:focus {
+
+    box-shadow: 0 0 0 3px rgba(46, 125, 79, 0.15);
+
+}
+
+
+/* =========================================================
+   NAV LINKS
+========================================================= */
+
+.civic-nav-link {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 4px;
+
+    color: #27332C;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+
+    padding: 8px 14px;
+
+    border-radius: 7px;
+
+    text-decoration: none;
+
+}
+
+
+.civic-nav-link:hover {
+
+    background: rgba(46, 125, 79, 0.08);
+
+    color: #2E7D4F;
+
+}
+
+
+.notification-link {
+
+    position: relative;
+
+}
+
+
+.notification-badge {
+
+    background: #DC2626;
+
+    color: #FFFFFF;
+
+    font-size: 0.62rem;
+
+    font-weight: 700;
+
+    min-width: 16px;
+
+    height: 16px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    padding: 0 4px;
+
+    margin-left: 2px;
+
+}
+
+
+/* =========================================================
+   USER INFO
+========================================================= */
+
+.civic-user {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 6px 10px;
+
+}
+
+
+.user-avatar {
+
+    width: 30px;
+
+    height: 30px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #2E7D4F;
+
+    color: #FFFFFF;
+
+    font-size: 0.8rem;
+
+    font-weight: 700;
+
+}
+
+
+.user-name {
+
+    color: #27332C;
+
+    font-size: 0.85rem;
+
+    font-weight: 650;
+
+}
+
+
+/* =========================================================
+   NAV BUTTONS
+========================================================= */
+
+.civic-btn {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 8px 16px;
+
+    border-radius: 7px;
+
+    font-size: 0.82rem;
+
+    font-weight: 650;
+
+    text-decoration: none;
+
+    border: 1px solid transparent;
+
+}
+
+
+.civic-btn-gradient {
+
+    background: #2E7D4F;
+
+    color: #FFFFFF !important;
+
+}
+
+
+.civic-btn-gradient:hover {
+
+    background: #235F3B;
+
+    color: #FFFFFF !important;
+
+}
+
+
+.civic-btn-danger {
+
+    background: transparent;
+
+    border-color: #E7C6C6;
+
+    color: #B3261E;
+
+}
+
+
+.civic-btn-danger:hover {
+
+    background: #FBEAEA;
+
+    border-color: #E7A9A9;
+
+}
+
+
+/* =========================================================
+   NAVBAR — MOBILE
+========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .civic-navbar {
+
+        padding: 8px 0;
+
+    }
+
+
+    .civify-logo {
+
+        height: 42px;
+
+    }
+
+
+    .civify-brand-text {
+
+        font-size: 1.25rem;
+
+    }
+
+
+    .civic-nav-link,
+    .civic-btn,
+    .civic-user {
+
+        width: 100%;
+
+    }
+
+}
+
+
+.civify-home-row {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    width: 100%;
+
+    margin: 0;
+
+}
+
+
+/* =========================================================
+   INDIVIDUAL HOMEPAGE SECTION
+========================================================= */
+
+.civify-home-section {
+
+    min-height: 520px;
+
+    padding: 65px 55px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    box-sizing: border-box;
+
+}
+
+
+.civify-section-inner {
+
+    width: 100%;
+
+    max-width: 600px;
+
+}
+
+
+/* =========================================================
+   GREEN ROW
+========================================================= */
+
+.civify-green-row {
+
+    background: rgba(46, 125, 79, 0.40); /* 40% wash of official green #2E7D4F */
+
+    color: #27332C;
+
+}
+
+
+/* =========================================================
+   WHITE ROW
+========================================================= */
+
+.civify-white-row {
+
+    background: #FFFFFF;
+
+    color: #27332C;
+
+}
+
+
+/* =========================================================
+   SECTION LABEL
+========================================================= */
+
+.civify-section-label {
+
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: #2E7D4F;
+
+    font-size: 0.72rem;
+
+    font-weight: 800;
+
+    letter-spacing: 1.2px;
+
+}
+
+
+/* Small bold label needs a darker shade once the row behind it is darker green too */
+.civify-green-row .civify-section-label {
+
+    color: #1F5133;
+
+}
+
+
+/* =========================================================
+   SECTION TITLES
+========================================================= */
+
+.civify-home-title {
+
+    margin-bottom: 20px;
+
+    color: #1F5133;
+
+    font-size: clamp(2rem, 4vw, 3.1rem);
+
+    line-height: 1.15;
+
+    font-weight: 750;
+
+    letter-spacing: -1px;
+
+}
+
+
+.civify-home-title span {
+
+    display: block;
+
+    color: #2E7D4F;
+
+}
+
+
+.civify-section-title {
+
+    margin-bottom: 15px;
+
+    color: #235F3B;
+
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+
+    line-height: 1.2;
+
+    font-weight: 750;
+
+    letter-spacing: -0.5px;
+
+}
+
+
+/* =========================================================
+   HOME TEXT
+========================================================= */
+
+.civify-home-text {
+
+    max-width: 560px;
+
+    margin-bottom: 25px;
+
+    color: #4E5B54;
+
+    font-size: 0.92rem;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.civify-primary-button,
+.civify-green-button {
+
+    background: #2E7D4F !important;
+
+    border: 1px solid #2E7D4F !important;
+
+    color: #FFFFFF !important;
+
+    border-radius: 7px;
+
+    padding: 9px 18px;
+
+    font-size: 0.82rem;
+
+    font-weight: 650;
+
+}
+
+
+.civify-primary-button:hover,
+.civify-green-button:hover {
+
+    background: #235F3B !important;
+
+    border-color: #235F3B !important;
+
+    color: #FFFFFF !important;
+
+    transform: translateY(-1px);
+
+}
+
+
+.civify-outline-button {
+
+    background: transparent !important;
+
+    border: 1px solid #6B8F76 !important;
+
+    color: #235F3B !important;
+
+    border-radius: 7px;
+
+    padding: 9px 18px;
+
+    font-size: 0.82rem;
+
+    font-weight: 650;
+
+}
+
+
+.civify-outline-button:hover {
+
+    background: #2E7D4F !important;
+
+    border-color: #2E7D4F !important;
+
+    color: #FFFFFF !important;
+
+}
+
+
+/* =========================================================
+   HOW IT WORKS
+========================================================= */
+
+.civify-process-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+}
+
+
+.civify-process-item {
+
+    display: flex;
+
+    gap: 14px;
+
+    align-items: flex-start;
+
+}
+
+
+.civify-process-number {
+
+    width: 38px;
+
+    height: 38px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #2E7D4F;
+
+    color: #FFFFFF;
+
+    font-size: 0.7rem;
+
+    font-weight: 800;
+
+}
+
+
+.civify-process-item h5 {
+
+    margin: 0 0 3px;
+
+    color: #235F3B;
+
+    font-size: 0.95rem;
+
+}
+
+
+.civify-process-item p {
+
+    margin: 0;
+
+    color: #525F58;
+
+    font-size: 0.82rem;
+
+    line-height: 1.5;
+
+}
+
+
+/* =========================================================
+   REPORT POINTS
+========================================================= */
+
+.civify-report-points {
+
+    display: grid;
+
+    gap: 12px;
+
+    margin-bottom: 25px;
+
+}
+
+
+.civify-report-points > div {
+
+    display: grid;
+
+    grid-template-columns: 30px 1fr;
+
+    column-gap: 10px;
+
+}
+
+
+.civify-report-points span {
+
+    grid-row: span 2;
+
+    font-size: 1.2rem;
+
+}
+
+
+.civify-report-points strong {
+
+    color: #235F3B;
+
+    font-size: 0.88rem;
+
+}
+
+
+.civify-report-points p {
+
+    margin: 2px 0 0;
+
+    color: #6B7280;
+
+    font-size: 0.78rem;
+
+}
+
+
+/* =========================================================
+   BENEFITS
+========================================================= */
+
+.civify-benefit-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 16px;
+
+    margin-top: 20px;
+
+}
+
+
+.civify-benefit {
+
+    display: flex;
+
+    gap: 12px;
+
+    align-items: flex-start;
+
+}
+
+
+.civify-benefit-icon {
+
+    width: 25px;
+
+    height: 25px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #EAF4ED;
+
+    color: #2E7D4F;
+
+    font-size: 0.75rem;
+
+    font-weight: 800;
+
+}
+
+
+.civify-benefit strong {
+
+    display: block;
+
+    color: #26352C;
+
+    font-size: 0.88rem;
+
+}
+
+
+.civify-benefit p {
+
+    margin: 3px 0 0;
+
+    color: #6B7280;
+
+    font-size: 0.78rem;
+
+}
+
+
+/* =========================================================
+   REPORT CAROUSEL
+========================================================= */
+
+.civify-report-carousel {
+
+    margin-top: 25px;
+
+}
+
+
+.civify-report-card {
+
+    overflow: hidden;
+
+    border: 1px solid #D5E4D9;
+
+    border-radius: 12px;
+
+    background: #FFFFFF;
+
+    box-shadow: 0 8px 25px rgba(35, 95, 59, 0.08);
+
+}
+
+
+.civify-report-image {
+
+    width: 100%;
+
+    height: 180px;
+
+    display: block;
+
+    object-fit: cover;
+
+}
+
+
+.civify-report-placeholder {
+
+    height: 180px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: #F3F7F4;
+
+    font-size: 2.2rem;
+
+}
+
+
+.civify-report-content {
+
+    padding: 18px;
+
+}
+
+
+.civify-report-content h4 {
+
+    margin-bottom: 8px;
+
+    color: #26352C;
+
+    font-size: 1rem;
+
+}
+
+
+.civify-report-content p {
+
+    margin-bottom: 8px;
+
+    color: #6B7280;
+
+    font-size: 0.78rem;
+
+    line-height: 1.5;
+
+}
+
+
+.civify-report-content small {
+
+    color: #718078;
+
+    font-size: 0.72rem;
+
+}
+
+
+/* =========================================================
+   CAROUSEL CONTROLS
+========================================================= */
+
+#latestReportsCarousel .carousel-control-prev,
+#latestReportsCarousel .carousel-control-next {
+
+    width: 12%;
+
+}
+
+
+#latestReportsCarousel .carousel-indicators {
+
+    bottom: -35px;
+
+}
+
+
+#latestReportsCarousel .carousel-indicators button {
+
+    background-color: #2E7D4F;
+
+}
+
+
+/* =========================================================
+   EMPTY REPORT STATE
+========================================================= */
+
+.civify-empty-reports {
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    border: 1px solid #D5E4D9;
+
+    border-radius: 12px;
+
+    background: #FFFFFF;
+
+}
+
+
+.civify-empty-reports h4 {
+
+    margin-top: 10px;
+
+    color: #26352C;
+
+    font-size: 1rem;
+
+}
+
+
+.civify-empty-reports p {
+
+    color: #6B7280;
+
+    font-size: 0.8rem;
+
+}
+
+
+/* =========================================================
+   FEATURE GRID
+========================================================= */
+
+.civify-feature-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+}
+
+
+.civify-mini-feature {
+
+    min-height: 90px;
+
+    padding: 17px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    border: 1px solid #CFE0D4;
+
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.65);
+
+}
+
+
+.civify-mini-feature span {
+
+    margin-bottom: 5px;
+
+    font-size: 1.25rem;
+
+}
+
+
+.civify-mini-feature strong {
+
+    color: #235F3B;
+
+    font-size: 0.78rem;
+
+}
+
+
+/* =========================================================
+   CENTERED SECTION
+========================================================= */
+
+.civify-centered-section {
+
+    text-align: center;
+
+}
+
+
+.civify-centered-section .civify-home-text {
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+}
+
+
+/* =========================================================
+   ABOUT
+========================================================= */
+
+.civify-about-points {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    margin-top: 25px;
+
+}
+
+
+.civify-about-points div {
+
+    display: flex;
+
+    gap: 8px;
+
+    align-items: center;
+
+}
+
+
+.civify-about-points strong {
+
+    color: #2E7D4F;
+
+    font-size: 0.88rem;
+
+}
+
+
+.civify-about-points span {
+
+    color: #6B7280;
+
+    font-size: 0.8rem;
+
+}
+
+
+/* =========================================================
+   REMOVE OLD HERO/CTA VISUAL EFFECTS ON HOMEPAGE
+========================================================= */
+
+.civify-home-row .landing-hero,
+.civify-home-row .landing-cta {
+
+    background: transparent;
+
+    box-shadow: none;
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 991.98px) {
+
+    .civify-home-section {
+
+        padding: 50px 35px;
+
+    }
+
+}
+
+
+@media (max-width: 767.98px) {
+
+    .civify-home-row {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .civify-home-section {
+
+        min-height: auto;
+
+        padding: 50px 25px;
+
+    }
+
+
+    .civify-home-title {
+
+        font-size: 2rem;
+
+    }
+
+
+    .civify-section-title {
+
+        font-size: 1.65rem;
+
+    }
+
+
+    .civify-feature-grid {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+
+    .civify-report-image,
+    .civify-report-placeholder {
+
+        height: 160px;
+
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .civify-home-section {
+
+        padding: 40px 20px;
+
+    }
+
+
+    .civify-feature-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .civify-home-title {
+
+        font-size: 1.8rem;
+
+    }
+
+}
+
+/* =========================================================
+   AUTH PAGES (LOGIN / REGISTER)
+========================================================= */
+
+.civic-auth-wrapper {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 65vh;
+
+    padding: 20px 15px;
+
+}
+
+
+.civic-auth-card {
+
+    width: 100%;
+
+    max-width: 440px;
+
+    background: #FFFFFF;
+
+    border: 1px solid #D5E4D9;
+
+    border-radius: 16px;
+
+    padding: 40px 36px;
+
+    box-shadow: 0 15px 40px rgba(31, 81, 51, 0.10);
+
+}
+
+
+.civic-auth-icon {
+
+    display: flex;
+
+    justify-content: center;
+
+    margin-bottom: 16px;
+
+}
+
+
+.civic-auth-logo-img {
+
+    height: 56px;
+
+    width: auto;
+
+}
+
+
+.civic-auth-title {
+
+    margin-bottom: 8px;
+
+    color: #1F5133;
+
+    font-size: 1.65rem;
+
+    font-weight: 750;
+
+    text-align: center;
+
+    letter-spacing: -0.5px;
+
+}
+
+
+.civic-auth-subtitle {
+
+    margin-bottom: 26px;
+
+    color: #6B7280;
+
+    font-size: 0.85rem;
+
+    line-height: 1.6;
+
+    text-align: center;
+
+}
+
+
+/* =========================================================
+   AUTH ALERTS / ERRORS
+========================================================= */
+
+.civic-auth-alert {
+
+    margin-bottom: 18px;
+
+    padding: 12px 14px;
+
+    border: 1px solid #E7C6C6;
+
+    border-radius: 8px;
+
+    background: #FBEAEA;
+
+}
+
+
+.civic-auth-alert p {
+
+    margin: 0;
+
+    color: #B3261E;
+
+    font-size: 0.82rem;
+
+}
+
+
+.civic-field-error {
+
+    margin-top: 4px;
+
+}
+
+
+.civic-field-error p {
+
+    margin: 0;
+
+    color: #B3261E;
+
+    font-size: 0.76rem;
+
+}
+
+
+/* =========================================================
+   AUTH FORM
+========================================================= */
+
+.civic-auth-form {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 16px;
+
+}
+
+
+.civic-form-group {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.civic-form-label {
+
+    margin-bottom: 6px;
+
+    color: #27332C;
+
+    font-size: 0.82rem;
+
+    font-weight: 650;
+
+}
+
+
+.civic-form-help {
+
+    margin-top: 4px;
+
+    color: #718078;
+
+    font-size: 0.72rem;
+
+}
+
+
+.civic-auth-form input[type="text"],
+.civic-auth-form input[type="password"],
+.civic-auth-form input[type="email"],
+.civic-auth-form input[type="number"] {
+
+    width: 100%;
+
+    padding: 11px 14px;
+
+    border: 1px solid #D5E4D9;
+
+    border-radius: 8px;
+
+    background: #FBFDFC;
+
+    color: #27332C;
+
+    font-size: 0.88rem;
+
+    box-sizing: border-box;
+
+}
+
+
+.civic-auth-form input[type="text"]:focus,
+.civic-auth-form input[type="password"]:focus,
+.civic-auth-form input[type="email"]:focus,
+.civic-auth-form input[type="number"]:focus {
+
+    outline: none;
+
+    border-color: #2E7D4F;
+
+    background: #FFFFFF;
+
+    box-shadow: 0 0 0 3px rgba(46, 125, 79, 0.12);
+
+}
+
+
+.civic-auth-submit {
+
+    width: 100%;
+
+    padding: 12px 18px;
+
+    margin-top: 6px;
+
+    font-size: 0.92rem;
+
+}
+
+
+.civic-auth-footer {
+
+    margin: 22px 0 0;
+
+    color: #6B7280;
+
+    font-size: 0.82rem;
+
+    text-align: center;
+
+}
+
+
+.civic-auth-footer a {
+
+    color: #2E7D4F;
+
+    font-weight: 650;
+
+    text-decoration: none;
+
+}
+
+
+.civic-auth-footer a:hover {
+
+    color: #235F3B;
+
+    text-decoration: underline;
+
+}
+
+
+/* =========================================================
+   AUTH — MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .civic-auth-card {
+
+        padding: 30px 22px;
+
+    }
+
+}

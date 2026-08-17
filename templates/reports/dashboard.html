@@ -1,0 +1,445 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- PAGE HEADER -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                Welcome, 
+                {{ request.user.username }}! 👋
+            </h2>
+
+            <p class="text-muted mb-0">
+                Track the progress of your civic reports.
+            </p>
+
+        </div>
+
+        <a
+            href="{% url 'reports:create_report' %}"
+            class="btn btn-success"
+        >
+            + Report an Issue
+        </a>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="row g-4 mb-5">
+
+        <!-- TOTAL REPORTS -->
+
+        <div class="col-md-6 col-lg">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Total Reports
+                            </p>
+
+                            <h2
+                                class="fw-bold mb-0"
+                                aria-label="Total reports: {{ report_count }}"
+                            >
+                                {{ report_count }}
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-3">
+                            📋
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PENDING -->
+
+        <div class="col-md-6 col-lg">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Pending
+                            </p>
+
+                            <h2
+                                class="fw-bold mb-0 text-warning"
+                                aria-label="Pending reports: {{ pending_count }}"
+                            >
+                                {{ pending_count }}
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-3">
+                            ⏳
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- UNDER REVIEW -->
+
+        <div class="col-md-6 col-lg">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Under Review
+                            </p>
+
+                            <h2
+                                class="fw-bold mb-0 text-info"
+                                aria-label="Reports under review: {{ review_count }}"
+                            >
+                                {{ review_count }}
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-3">
+                            🔍
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- IN PROGRESS -->
+
+        <div class="col-md-6 col-lg">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                In Progress
+                            </p>
+
+                            <h2
+                                class="fw-bold mb-0 text-primary"
+                                aria-label="Reports in progress: {{ progress_count }}"
+                            >
+                                {{ progress_count }}
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-3">
+                            🔧
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESOLVED -->
+
+        <div class="col-md-6 col-lg">
+
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <div>
+
+                            <p class="text-muted mb-1">
+                                Resolved
+                            </p>
+
+                            <h2
+                                class="fw-bold mb-0 text-success"
+                                aria-label="Resolved reports: {{ resolved_count }}"
+                            >
+                                {{ resolved_count }}
+                            </h2>
+
+                        </div>
+
+                        <div class="fs-3">
+                            ✅
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RECENT REPORTS -->
+
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <div>
+
+                    <h4 class="fw-bold mb-1">
+                        My Recent Reports
+                    </h4>
+
+                    <p class="text-muted mb-0">
+                        Your latest submitted reports.
+                    </p>
+
+                </div>
+
+                <a
+                    href="{% url 'reports:my_reports' %}"
+                    class="btn btn-outline-secondary btn-sm"
+                >
+                    View All
+                </a>
+
+            </div>
+
+
+            {% if reports %}
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+
+                            <tr>
+
+                                <th>Report</th>
+
+                                <th>Category</th>
+
+                                <th>Priority</th>
+
+                                <th>Status</th>
+
+                                <th>Date</th>
+
+                                <th>Action</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for report in reports|slice:":5" %}
+
+                                <tr>
+
+                                    <!-- REPORT -->
+
+                                    <td>
+
+                                        <strong>
+                                            {{ report.title }}
+                                        </strong>
+
+                                    </td>
+
+
+                                    <!-- CATEGORY -->
+
+                                    <td>
+                                        {{ report.get_category_display }}
+                                    </td>
+
+
+                                    <!-- PRIORITY -->
+
+                                    <td>
+
+                                        {% if report.priority == "critical" %}
+
+                                            <span class="badge bg-danger">
+                                                {{ report.get_priority_display }}
+                                            </span>
+
+                                        {% elif report.priority == "high" %}
+
+                                            <span class="badge bg-warning text-dark">
+                                                {{ report.get_priority_display }}
+                                            </span>
+
+                                        {% elif report.priority == "medium" %}
+
+                                            <span class="badge bg-info">
+                                                {{ report.get_priority_display }}
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="badge bg-secondary">
+                                                {{ report.get_priority_display }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- STATUS -->
+
+                                    <td>
+
+                                        {% if report.status == "pending" %}
+
+                                            <span class="badge bg-warning text-dark">
+                                                Pending
+                                            </span>
+
+                                        {% elif report.status == "review" %}
+
+                                            <span class="badge bg-info">
+                                                Under Review
+                                            </span>
+
+                                        {% elif report.status == "progress" %}
+
+                                            <span class="badge bg-primary">
+                                                In Progress
+                                            </span>
+
+                                        {% elif report.status == "resolved" %}
+
+                                            <span class="badge bg-success">
+                                                Resolved
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- DATE -->
+
+                                    <td>
+                                        {{ report.created_at|date:"M j, Y" }}
+                                    </td>
+
+
+                                    <!-- ACTION -->
+
+                                    <td>
+
+                                        <a
+                                            href="{% url 'reports:report_detail' report.pk %}"
+                                            class="btn btn-sm btn-outline-primary"
+                                        >
+                                            View
+                                        </a>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <!-- EMPTY STATE -->
+
+                <div class="text-center py-5">
+
+                    <div class="fs-1 mb-3">
+                        📋
+                    </div>
+
+                    <h5 class="fw-bold">
+                        No reports yet
+                    </h5>
+
+                    <p class="text-muted">
+                        You haven't submitted any civic reports yet.
+                    </p>
+
+                    <a
+                        href="{% url 'reports:create_report' %}"
+                        class="btn btn-success"
+                    >
+                        + Report an Issue
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}
