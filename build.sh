@@ -1,12 +1,11 @@
+#!/usr/bin/env bash
 set -o errexit
 
-# install dependencies
+# Install project dependencies
 pip install -r requirements.txt
 
-# collect static files
+# Collect static files
 python manage.py collectstatic --no-input
 
-# makemigrations and migrate
-python manage.py makemigrations
-
+# Apply existing database migrations
 python manage.py migrate
