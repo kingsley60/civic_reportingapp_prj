@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 import os
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
 import dj_database_url
@@ -72,11 +73,10 @@ INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
-
-
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'storages',
     'accounts',
     'reports',
 ]
@@ -185,9 +185,81 @@ STATICFILES_DIRS = [
 
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+
+# Supabase Storage configuration
+
+SUPABASE_PROJECT_URL = os.getenv(
+    "SUPABASE_PROJECT_URL", ""
+).rstrip("/")
+
+SUPABASE_S3_ENDPOINT = os.getenv("SUPABASE_S3_ENDPOINT")
+SUPABASE_S3_REGION = os.getenv("SUPABASE_S3_REGION")
+SUPABASE_S3_ACCESS_KEY_ID = os.getenv(
+    "SUPABASE_S3_ACCESS_KEY_ID"
+)
+SUPABASE_S3_SECRET_ACCESS_KEY = os.getenv(
+    "SUPABASE_S3_SECRET_ACCESS_KEY"
+)
+SUPABASE_STORAGE_BUCKET = os.getenv(
+    "SUPABASE_STORAGE_BUCKET", "civify_reports"
+)
+
+SUPABASE_STORAGE_PUBLIC_DOMAIN = ""
+
+if SUPABASE_PROJECT_URL:
+    project_url_parts = urlsplit(SUPABASE_PROJECT_URL)
+
+    if not project_url_parts.scheme or not project_url_parts.netloc:
+        raise ImproperlyConfigured(
+            "SUPABASE_PROJECT_URL is invalid."
+        )
+
+    SUPABASE_STORAGE_PUBLIC_DOMAIN = (
+        f"{project_url_parts.netloc}/storage/v1/object/public/"
+        f"{SUPABASE_STORAGE_BUCKET}"
+    )
+
+SUPABASE_STORAGE_CONFIGURED = all([
+    SUPABASE_PROJECT_URL,
+    SUPABASE_S3_ENDPOINT,
+    SUPABASE_S3_REGION,
+    SUPABASE_S3_ACCESS_KEY_ID,
+    SUPABASE_S3_SECRET_ACCESS_KEY,
+    SUPABASE_STORAGE_BUCKET,
+])
+
+if not DEBUG and not SUPABASE_STORAGE_CONFIGURED:
+    raise ImproperlyConfigured(
+        "Supabase Storage credentials must be configured in production."
+    )
+
 STORAGES = {
     "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "BACKEND": (
+            "storages.backends.s3.S3Storage"
+            if SUPABASE_STORAGE_CONFIGURED
+            else "django.core.files.storage.FileSystemStorage"
+        ),
+        **(
+            {
+                "OPTIONS": {
+                    "access_key": SUPABASE_S3_ACCESS_KEY_ID,
+                    "secret_key": SUPABASE_S3_SECRET_ACCESS_KEY,
+                    "bucket_name": SUPABASE_STORAGE_BUCKET,
+                    "endpoint_url": SUPABASE_S3_ENDPOINT,
+                    "region_name": SUPABASE_S3_REGION,
+                    "signature_version": "s3v4",
+                    "addressing_style": "path",
+                    "default_acl": None,
+                    "querystring_auth": False,
+                    "file_overwrite": False,
+                    "custom_domain": SUPABASE_STORAGE_PUBLIC_DOMAIN,
+                    "url_protocol": "https:",
+                }
+            }
+            if SUPABASE_STORAGE_CONFIGURED
+            else {}
+        ),
     },
     "staticfiles": {
         "BACKEND": (
