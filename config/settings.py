@@ -120,15 +120,21 @@ WSGI_APPLICATION = 'config.wsgi.application'
 
 
 
-DATABASE_URL = os.getenv("DATABASE_URL")
+DATABASE_URL = (os.getenv("DATABASE_URL") or "").strip().strip('"').strip("'")
 
 if not DEBUG and not DATABASE_URL:
     raise ImproperlyConfigured(
         "DATABASE_URL must be configured in production."
     )
 
+if DATABASE_URL and not DATABASE_URL.startswith(("postgres://", "postgresql://")):
+    raise ImproperlyConfigured(
+        f"DATABASE_URL has an unexpected start: {DATABASE_URL[:15]!r}"
+    )
+
 if DATABASE_URL:
     DATABASES = {
+        # ... your existing dj_database_url.parse(...) block unchanged
         "default": dj_database_url.parse(
             DATABASE_URL,
             conn_max_age=600,
