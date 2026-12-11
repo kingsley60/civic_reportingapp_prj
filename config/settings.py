@@ -131,7 +131,15 @@ if DATABASE_URL and not DATABASE_URL.startswith(("postgres://", "postgresql://")
     raise ImproperlyConfigured(
         f"DATABASE_URL has an unexpected start: {DATABASE_URL[:15]!r}"
     )
-
+print(
+    "DB URL check:",
+    "len", len(DATABASE_URL),
+    "| starts", repr(DATABASE_URL[:13]),
+    "| @ count", DATABASE_URL.count("@"),
+    "| brackets", "[" in DATABASE_URL or "]" in DATABASE_URL,
+    "| has space", any(c.isspace() for c in DATABASE_URL),
+    "| after last @", repr(DATABASE_URL.rsplit("@", 1)[-1]),
+)
 if DATABASE_URL:
     DATABASES = {
         # ... your existing dj_database_url.parse(...) block unchanged
